@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Home | ServicePortal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">SIMPLE · RELIABLE · ORGANIZED</p>
+    <h1>Book trusted services,<br><span>without the hassle.</span></h1>
+    <p class="hero-copy">Explore available services, request an appointment and follow its progress from one simple place.</p>
+    <a class="button" href="{{ url_for('services') }}">Explore services</a>
+    {% if not session.get('user_id') %}<a class="text-link" href="{{ url_for('register') }}">Create a free account →</a>{% endif %}
+  </div>
+  <div class="hero-card">
+    <div class="round-icon">✓</div>
+    <h3>Your booking, organized.</h3>
+    <p>Submit a request and check whether it is pending, approved, rejected or completed.</p>
+    <div class="mini-row"><span>Booking status</span><strong class="status Approved">Approved</strong></div>
+    <div class="mini-line"></div>
+    <div class="mini-row"><span>Service updates</span><strong>In one place</strong></div>
+  </div>
+</section>
+<div class="section-heading"><div><p class="eyebrow">WHAT WE OFFER</p><h2>Popular services</h2></div><a class="text-link" href="{{ url_for('services') }}">View all →</a></div>
+<div class="grid">
+  {% for service in services %}
+  <article class="service-card"><div class="service-icon">{{ loop.index }}</div><h3>{{ service.name }}</h3><p>{{ service.description }}</p><div class="card-bottom"><strong>₹{{ "%.2f"|format(service.price) }}</strong><a href="{{ url_for('book_service', service_id=service.id) }}">Book →</a></div></article>
+  {% else %}<p>No services available yet.</p>{% endfor %}
+</div>
+{% endblock %}
