@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My Bookings | ServicePortal{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR ACTIVITY</p><h1>My bookings</h1><p>Track the latest status of your appointment requests.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>Date</th><th>Price</th><th>Status</th><th>Notes</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td><strong>{{ b.service_name }}</strong></td><td>{{ b.booking_date }}</td><td>₹{{ "%.2f"|format(b.price) }}</td><td><span class="status {{ b.status }}">{{ b.status }}</span></td><td>{{ b.notes or "—" }}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">You have not made any bookings yet. <a href="{{ url_for('services') }}">Browse services</a>.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

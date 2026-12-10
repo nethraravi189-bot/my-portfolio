@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | ServicePortal{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">MANAGEMENT</p><h1>Admin dashboard</h1><p>Review customer requests and manage the service catalogue.</p></div>
+<div class="stats">
+  <div class="stat"><span>Total bookings</span><strong>{{ counts.total }}</strong></div>
+  <div class="stat"><span>Pending requests</span><strong>{{ counts.pending }}</strong></div>
+  <div class="stat"><span>Customers</span><strong>{{ counts.customers }}</strong></div>
+  <div class="stat"><span>Active services</span><strong>{{ counts.services }}</strong></div>
+</div>
+<section class="panel"><div class="section-heading"><h2>Booking requests</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Date</th><th>Current status</th><th>Update</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td><strong>{{ b.customer_name }}</strong><small>{{ b.email }}</small></td><td>{{ b.service_name }}</td><td>{{ b.booking_date }}</td><td><span class="status {{ b.status }}">{{ b.status }}</span></td><td><form class="inline-form" method="post" action="{{ url_for('update_booking', booking_id=b.id) }}"><select name="status"><option {% if b.status=='Pending' %}selected{% endif %}>Pending</option><option {% if b.status=='Approved' %}selected{% endif %}>Approved</option><option {% if b.status=='Rejected' %}selected{% endif %}>Rejected</option><option {% if b.status=='Completed' %}selected{% endif %}>Completed</option></select><button class="button tiny" type="submit">Save</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="empty">No booking requests yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><div class="section-heading"><h2>Manage services</h2></div>
+<form class="add-service" method="post" action="{{ url_for('add_service') }}"><input name="name" required placeholder="Service name"><input name="description" placeholder="Short description"><input name="price" type="number" min="0" step="0.01" required placeholder="Price (₹)"><button class="button" type="submit">Add service</button></form>
+<div class="service-admin-list">{% for s in services %}<div class="service-admin-item"><div><strong>{{ s.name }}</strong><small>₹{{ "%.2f"|format(s.price) }} · {{ "Active" if s.active else "Inactive" }}</small></div><form method="post" action="{{ url_for('toggle_service', service_id=s.id) }}"><button class="button tiny secondary" type="submit">{{ "Disable" if s.active else "Enable" }}</button></form></div>{% endfor %}</div>
+</section>
+{% endblock %}

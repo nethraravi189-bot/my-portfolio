@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Book service | ServicePortal{% endblock %}
+{% block content %}
+<div class="form-wrap"><div class="form-card"><p class="eyebrow">APPOINTMENT REQUEST</p><h1>{{ service.name }}</h1><p class="muted">{{ service.description }}</p><h2 class="price">₹{{ "%.2f"|format(service.price) }}</h2>
+<form method="post">
+<label>Preferred appointment date<input type="date" name="booking_date" min="{{ now }}" required></label>
+<label>Additional notes <span class="muted">(optional)</span><textarea name="notes" rows="3" maxlength="500" placeholder="Tell us anything we should know"></textarea></label>
+<button class="button full" type="submit">Submit booking request</button>
+</form></div></div>
+{% endblock %}
