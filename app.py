@@ -227,7 +227,8 @@ def toggle_service(service_id):
 def not_found(error):
     return render_template("404.html"), 404
 
+# Initialize database when the app starts
+init_db()
+
 if __name__ == "__main__":
-    if not os.path.exists(DATABASE):
-        init_db()
     app.run(debug=True)
