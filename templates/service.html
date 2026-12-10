@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Services | ServicePortal{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">OUR SERVICES</p><h1>Choose a service</h1><p>Browse the available services and request a convenient appointment.</p></div>
+<div class="grid">
+{% for service in services %}
+  <article class="service-card"><div class="service-icon">{{ loop.index }}</div><h3>{{ service.name }}</h3><p>{{ service.description }}</p><div class="card-bottom"><strong>₹{{ "%.2f"|format(service.price) }}</strong><a class="button small" href="{{ url_for('book_service', service_id=service.id) }}">Book now</a></div></article>
+{% else %}<p>No active services are available.</p>{% endfor %}
+</div>
+{% endblock %}
