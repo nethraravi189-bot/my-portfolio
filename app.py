@@ -154,13 +154,13 @@ def book_service(service_id):
 
 @app.route("/my-bookings")
 @login_required
-def my_bookings():
+def mybookings():
     items = get_db().execute("""
         SELECT b.*, s.name AS service_name, s.price
         FROM bookings b JOIN services s ON b.service_id = s.id
         WHERE b.user_id = ? ORDER BY b.created_at DESC
     """, (session["user_id"],)).fetchall()
-    return render_template("my_bookings.html", bookings=items)
+    return render_template("mybookings.html", bookings=items)
 
 @app.route("/admin")
 @admin_required
