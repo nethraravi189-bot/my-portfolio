@@ -149,7 +149,7 @@ def book_service(service_id):
         )
         db.commit()
         flash("Booking request submitted successfully.", "success")
-        return redirect(url_for("my_bookings"))
+        return redirect(url_for("mybookings"))
     return render_template("book.html", service=service, now=datetime.now().strftime("%Y-%m-%d"))
 
 @app.route("/my-bookings")
