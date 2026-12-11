@@ -13,7 +13,7 @@
     <a href="{{ url_for('index') }}">Home</a>
     <a href="{{ url_for('services') }}">Services</a>
     {% if session.get('user_id') %}
-      <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+      <a href="{{ url_for('mybookings') }}">MyBookings</a>
       {% if session.get('role') == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
       <span class="welcome">Hi, {{ session.get('name') }}</span>
       <a class="nav-button" href="{{ url_for('logout') }}">Logout</a>
